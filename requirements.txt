@@ -1,0 +1,18 @@
+# autoehrmonize dependencies
+# Install with:  pip install -r requirements.txt
+
+# Core
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+tqdm>=4.65
+
+# Deep learning (transformer embeddings)
+torch>=2.0
+transformers>=4.38
+
+# Vector database
+chromadb>=0.5
+
+# Optional: GPU-accelerated sentence encoding
+# sentence-transformers>=2.7

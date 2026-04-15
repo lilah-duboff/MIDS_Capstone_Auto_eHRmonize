@@ -1,0 +1,16 @@
+include README.md
+include LICENSE
+include pyproject.toml
+
+# Hard excludes: never ship secrets or heavy runtime data
+exclude .env
+exclude .env.*
+recursive-exclude vector_database *
+recursive-exclude data *
+recursive-exclude . *.h5
+recursive-exclude . *.sqlite3
+recursive-exclude . *.pkl
+recursive-exclude . *.pickle
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude .DS_Store

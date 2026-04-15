@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auto-ehrmonize-flowsheet"
+version = "0.1.0"
+description = "Clinical flowsheet label harmonization using label embeddings and vector search."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["ehr", "clinical", "harmonization", "flowsheet", "embeddings", "healthcare"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "chromadb",
+    "h5py",
+    "torch",
+    "transformers",
+    "sentence-transformers",
+    "huggingface-hub",
+    "python-dotenv",
+    "scikit-learn",
+]
+
+[project.scripts]
+ehrmonize = "auto_ehrmonize_flowsheet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+auto_ehrmonize_flowsheet = []
+
+# Explicit excludes — belt-and-suspenders; src-layout already prevents these
+# from being packaged, but we leave this here for clarity.
+[tool.setuptools.exclude-package-data]
+"*" = [".env", "*.sqlite3", "*.h5", "*.pkl", "*.pickle"]
